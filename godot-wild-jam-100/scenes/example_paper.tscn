@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://chh2fng6s0y6q"]
+
+[ext_resource type="Texture2D" uid="uid://dn3j0m4aui4wf" path="res://icon.svg" id="1_6n764"]
+[ext_resource type="Script" uid="uid://bu4cpcyo0n1be" path="res://scenes/example_paper.gd" id="1_hunkl"]
+
+[node name="example_paper" type="Sprite2D" unique_id=1391734458]
+texture = ExtResource("1_6n764")
+script = ExtResource("1_hunkl")
