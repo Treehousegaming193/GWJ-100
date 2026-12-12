@@ -16,5 +16,6 @@ func _input(event: InputEvent) -> void:
 				print("clicked on sprite")
 				is_draggable = true
 				mouse_offset = get_global_mouse_position() - global_position
+				move_to_front()
 		else:
 			is_draggable = false
