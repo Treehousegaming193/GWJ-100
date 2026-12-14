@@ -13,7 +13,6 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			if get_rect().has_point(to_local(event.position)):
-				print("clicked on sprite")
 				is_draggable = true
 				mouse_offset = get_global_mouse_position() - global_position
 				move_to_front()

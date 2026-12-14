@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 MusicController="*res://addons/maaacks_music_controller/base/scenes/autoloads/music_controller.tscn"
 SceneLoader="*res://addons/maaacks_scene_loader/base/nodes/autoloads/scene_loader/scene_loader.tscn"
 UISoundController="*res://addons/maaacks_ui_sound_controller/base/scenes/autoloads/ui_sound_controller.tscn"
+DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 
 [clean_copy_examples]
 
@@ -28,6 +29,10 @@ replace_strings=Dictionary[String, String]({
 })
 copy_path="res://"
 
+[dialogue_manager]
+
+runtime/balloon_path="res://assets/dialogue/balloon.tscn"
+
 [display]
 
 window/stretch/mode="canvas_items"
@@ -35,7 +40,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/maaacks_game_template/plugin.cfg", "res://addons/maaacks_music_controller/plugin.cfg", "res://addons/maaacks_scene_loader/plugin.cfg", "res://addons/maaacks_ui_sound_controller/plugin.cfg", "res://addons/plugin_updater/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/maaacks_game_template/plugin.cfg", "res://addons/maaacks_music_controller/plugin.cfg", "res://addons/maaacks_scene_loader/plugin.cfg", "res://addons/maaacks_ui_sound_controller/plugin.cfg", "res://addons/plugin_updater/plugin.cfg")
 
 [gui]
 
@@ -48,6 +53,7 @@ joypads/ignore_joypad_on_unfocused_application=true
 [internationalization]
 
 locale/translations=PackedStringArray("res://addons/maaacks_game_template/base/translations/menus_translations.en.translation", "res://addons/maaacks_game_template/base/translations/menus_translations.fr.translation", "res://addons/maaacks_game_template/base/translations/menus_translations.zh_CN.translation", "res://addons/maaacks_game_template/base/translations/menus_translations.zh_TW.translation")
+locale/translations_pot_files=PackedStringArray("res://assets/dialogue/test_person.dialogue")
 
 [maaacks_game_template]
 

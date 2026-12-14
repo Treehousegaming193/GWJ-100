@@ -1,0 +1,14 @@
+~ test_person
+Player: Hello.
+Test: Hello.
+Player: What have you heard about this revolution?
+Test: I have heard that it will fix our government.
+To yourself: That isn't a lot of information.
+Player: What can you bring?
+Test: I have skils with computers and hacking others.
+To yourself: That could be useful.
+ - I should get him on board
+	Player: You are welcome
+- I don't trust him.
+	Player: I will get back to you at a later time.
+=> END

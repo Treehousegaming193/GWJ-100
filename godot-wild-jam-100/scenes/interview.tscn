@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dlsvwdrsnxm16"]
+
+[ext_resource type="Script" uid="uid://bfu073q8my2sp" path="res://scenes/interview.gd" id="1_2uy1e"]
+
+[node name="Interview" type="Node2D" unique_id=233516021]
+script = ExtResource("1_2uy1e")

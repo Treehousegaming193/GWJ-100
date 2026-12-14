@@ -8,7 +8,7 @@
 position = Vector2(1022, 540)
 
 [node name="example_paper2" parent="." unique_id=1391734458 instance=ExtResource("1_o34ws")]
-position = Vector2(659, 278)
+position = Vector2(528, 261)
 
 [node name="example_paper3" parent="." unique_id=966592822 instance=ExtResource("1_o34ws")]
 position = Vector2(150, 388)
