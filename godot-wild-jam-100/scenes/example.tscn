@@ -1,14 +1,24 @@
 [gd_scene format=3 uid="uid://bfeaosoi0km1m"]
 
 [ext_resource type="PackedScene" uid="uid://chh2fng6s0y6q" path="res://scenes/example_paper.tscn" id="1_o34ws"]
+[ext_resource type="Texture2D" uid="uid://ccqjj3hbdrjki" path="res://background.jpg" id="1_pssa7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pssa7"]
+size = Vector2(227, 471)
 
 [node name="Example" type="Node2D" unique_id=896921579]
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=333206862]
+texture = ExtResource("1_pssa7")
+
 [node name="example_paper" parent="." unique_id=675332884 instance=ExtResource("1_o34ws")]
-position = Vector2(1022, 540)
+visible = false
+scale = Vector2(0.36249998, 0.36249998)
 
-[node name="example_paper2" parent="." unique_id=1391734458 instance=ExtResource("1_o34ws")]
-position = Vector2(528, 261)
+[node name="Camera2D" type="Camera2D" parent="." unique_id=849556997]
 
-[node name="example_paper3" parent="." unique_id=966592822 instance=ExtResource("1_o34ws")]
-position = Vector2(150, 388)
+[node name="Area2D" type="Area2D" parent="." unique_id=894239492]
+position = Vector2(505, 156)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1282483063]
+shape = SubResource("RectangleShape2D_pssa7")

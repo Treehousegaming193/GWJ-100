@@ -18,3 +18,6 @@ func _input(event: InputEvent) -> void:
 				move_to_front()
 		else:
 			is_draggable = false
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.double_click:
+		var movement_tween = create_tween()
+		movement_tween.tween_property(self, "position", Vector2.ZERO, 1)

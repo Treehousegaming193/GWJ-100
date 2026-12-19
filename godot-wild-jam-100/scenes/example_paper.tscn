@@ -1,25 +1,33 @@
 [gd_scene format=3 uid="uid://chh2fng6s0y6q"]
 
-[ext_resource type="Texture2D" uid="uid://dn3j0m4aui4wf" path="res://icon.svg" id="1_6n764"]
+[ext_resource type="Texture2D" uid="uid://djky7sv8m0kxv" path="res://reader_2.png" id="1_gnok7"]
 [ext_resource type="Script" uid="uid://bu4cpcyo0n1be" path="res://scenes/example_paper.gd" id="1_hunkl"]
-[ext_resource type="Script" uid="uid://ce2a221t1vd81" path="res://scenes/highlightabletext.gd" id="3_gnok7"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_fbv3h"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_56c3n"]
-size = Vector2(47, 17)
 
 [node name="example_paper" type="Sprite2D" unique_id=1391734458]
-texture = ExtResource("1_6n764")
+scale = Vector2(0.20925926, 0.20925924)
+texture = ExtResource("1_gnok7")
 script = ExtResource("1_hunkl")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1562887208]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1126213542]
-material = SubResource("ShaderMaterial_fbv3h")
-position = Vector2(33, -31)
-shape = SubResource("RectangleShape2D_56c3n")
-script = ExtResource("3_gnok7")
+[node name="Label" type="RichTextLabel" parent="." unique_id=967872384]
+offset_left = -463.5398
+offset_top = -707.2566
+offset_right = 449.20355
+offset_bottom = 434.86743
+theme_override_font_sizes/normal_font_size = 48
+text = "Name: Val
+Age: Unknown
+Skills:
+	Proficient at hacking into the most sophisticated computer systems;
+	Senior software programmer;
+	Adept at speedrunning videogames.
+Experience:
+	Successfully hacked into the most heavily guarded systems owned by the biggest corporations (Including the Big Five);
+	Access to government networks and confidential passwords;
+	Solo-developed over 1000 software programs.
+Interests:
+	Coding and software development;
+	Hacking challenging targets;
+	Video game lore"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1930230907]
 visible = false
@@ -28,6 +36,3 @@ offset_top = -39.0
 offset_right = 57.0
 offset_bottom = -23.0
 color = Color(1, 1, 0, 0.36862746)
-
-[connection signal="input_event" from="Area2D" to="Area2D/CollisionShape2D" method="_on_area_2d_input_event"]
-[connection signal="mouse_entered" from="Area2D" to="Area2D/CollisionShape2D" method="_on_area_2d_mouse_entered"]
