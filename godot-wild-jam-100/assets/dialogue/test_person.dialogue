@@ -12,3 +12,10 @@ To yourself: That could be useful.
 - I don't trust him.
 	Player: I will get back to you at a later time.
 => END
+
+~ intro
+The government is corrupt.
+You lead the revolution.
+Your goal is to recruit useful agents and stop the government.
+do get_tree().change_scene_to_file("res://scenes/level_select.tscn")
+=> END

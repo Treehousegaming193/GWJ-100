@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://cyoi1pvvr2div"]
+
+[ext_resource type="Texture2D" uid="uid://c1u3820rlx2jq" path="res://background_2.jpg" id="1_mc626"]
+[ext_resource type="PackedScene" uid="uid://chh2fng6s0y6q" path="res://scenes/example_paper.tscn" id="2_y1e6n"]
+[ext_resource type="Texture2D" uid="uid://bwy3r3y10wi7t" path="res://image_reader_2.png" id="3_6lqif"]
+[ext_resource type="Script" uid="uid://73rmu6hvoiet" path="res://scenes/character_photo_display.gd" id="4_y2mlu"]
+[ext_resource type="Texture2D" uid="uid://dqe6j4u0nw1dc" path="res://Newspaper_Article.png" id="5_ojpgu"]
+[ext_resource type="Script" uid="uid://cd2dx4p5ub7mx" path="res://scenes/custom_item.gd" id="6_cq3sv"]
+[ext_resource type="Script" uid="uid://djb4j6qtof4uy" path="res://scenes/hide_document_button.gd" id="7_pt53a"]
+[ext_resource type="Texture2D" uid="uid://dqmycmjgska4n" path="res://close_button.png" id="8_51hji"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pssa7"]
+size = Vector2(265, 471)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ucs8h"]
+size = Vector2(609.25, 506.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4vkub"]
+size = Vector2(324, 290)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7w8s4"]
+size = Vector2(48.499992, 50.499985)
+
+[node name="Example" type="Node2D" unique_id=896921579]
+
+[node name="background" type="Sprite2D" parent="." unique_id=333206862]
+texture = ExtResource("1_mc626")
+
+[node name="text_reader" parent="." unique_id=675332884 instance=ExtResource("2_y1e6n")]
+visible = false
+scale = Vector2(0.36249998, 0.36249998)
+
+[node name="text_reader_clickable" type="Area2D" parent="." unique_id=894239492]
+position = Vector2(505, 156)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="text_reader_clickable" unique_id=1282483063]
+position = Vector2(1.5, 0)
+shape = SubResource("RectangleShape2D_pssa7")
+
+[node name="character_photo_display" type="Sprite2D" parent="." unique_id=1978836357]
+visible = false
+scale = Vector2(0.759375, 0.759375)
+texture = ExtResource("3_6lqif")
+script = ExtResource("4_y2mlu")
+
+[node name="character_photo_clickable" type="Area2D" parent="." unique_id=561738503]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="character_photo_clickable" unique_id=984556362]
+position = Vector2(-334.625, 111.875)
+shape = SubResource("RectangleShape2D_ucs8h")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=849556997]
+
+[node name="custom_item" type="Sprite2D" parent="." unique_id=1230718791]
+visible = false
+scale = Vector2(0.936849, 0.9368489)
+texture = ExtResource("5_ojpgu")
+script = ExtResource("6_cq3sv")
+
+[node name="custom_item_clickable" type="Area2D" parent="." unique_id=895087557]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="custom_item_clickable" unique_id=1380533950]
+position = Vector2(166, 125)
+shape = SubResource("RectangleShape2D_4vkub")
+
+[node name="hide_document_button" type="Area2D" parent="." unique_id=1966461217]
+visible = false
+position = Vector2(-594, -61)
+script = ExtResource("7_pt53a")
+
+[node name="Sprite2D" type="Sprite2D" parent="hide_document_button" unique_id=1131577471]
+position = Vector2(855, -344)
+scale = Vector2(0.15267862, 0.15267862)
+texture = ExtResource("8_51hji")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hide_document_button" unique_id=1071713684]
+position = Vector2(854.75, -344.25003)
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_7w8s4")
+
+[connection signal="input_event" from="text_reader_clickable" to="text_reader" method="_on_text_reader_clickable_input_event"]
+[connection signal="input_event" from="text_reader_clickable" to="character_photo_display" method="_on_text_reader_clickable_input_event"]
+[connection signal="input_event" from="text_reader_clickable" to="custom_item" method="_on_text_reader_clickable_input_event"]
+[connection signal="input_event" from="text_reader_clickable" to="hide_document_button" method="_on_text_reader_clickable_input_event"]
+[connection signal="input_event" from="character_photo_clickable" to="text_reader" method="_on_character_photo_clickable_input_event"]
+[connection signal="input_event" from="character_photo_clickable" to="character_photo_display" method="_on_character_photo_clickable_input_event"]
+[connection signal="input_event" from="character_photo_clickable" to="custom_item" method="_on_character_photo_clickable_input_event"]
+[connection signal="input_event" from="character_photo_clickable" to="hide_document_button" method="_on_character_photo_clickable_input_event"]
+[connection signal="input_event" from="custom_item_clickable" to="text_reader" method="_on_custom_item_clickable_input_event"]
+[connection signal="input_event" from="custom_item_clickable" to="character_photo_display" method="_on_custom_item_clickable_input_event"]
+[connection signal="input_event" from="custom_item_clickable" to="custom_item" method="_on_custom_item_clickable_input_event"]
+[connection signal="input_event" from="custom_item_clickable" to="hide_document_button" method="_on_custom_item_clickable_input_event"]
+[connection signal="hide_item" from="hide_document_button" to="text_reader" method="_on_hide_document_button_hide_item"]
+[connection signal="hide_item" from="hide_document_button" to="character_photo_display" method="_on_hide_document_button_hide_item"]
+[connection signal="hide_item" from="hide_document_button" to="custom_item" method="_on_hide_document_button_hide_item"]

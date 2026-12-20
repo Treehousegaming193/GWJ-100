@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Godot Wild Jam 100"
-run/main_scene="uid://bfeaosoi0km1m"
+run/main_scene="uid://puml7exdlhql"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -32,7 +32,7 @@ copy_path="res://"
 
 [dialogue_manager]
 
-runtime/balloon_path="res://assets/dialogue/balloon.tscn"
+runtime/balloon_path="res:///balloon.tscn"
 
 [display]
 
@@ -60,13 +60,13 @@ joypads/ignore_joypad_on_unfocused_application=true
 [internationalization]
 
 locale/translations=PackedStringArray("res://addons/maaacks_game_template/base/translations/menus_translations.en.translation", "res://addons/maaacks_game_template/base/translations/menus_translations.fr.translation", "res://addons/maaacks_game_template/base/translations/menus_translations.zh_CN.translation", "res://addons/maaacks_game_template/base/translations/menus_translations.zh_TW.translation")
-locale/translations_pot_files=PackedStringArray("res://assets/dialogue/test_person.dialogue")
+locale/translations_pot_files=PackedStringArray("res://assets/dialogue/test_person.dialogue", "res://assets/dialogue/intro.dialogue")
 
 [maaacks_game_template]
 
 disable_install_wizard=true
 main_menu_scene_path="res://scenes/menus/main_menu/main_menu.tscn"
-game_scene_path="res://scenes/game/game.tscn"
+game_scene_path="res://scenes/intro.tscn"
 ending_scene_path="res://scenes/end_credits/end_credits.tscn"
 copy_path="res://"
 
