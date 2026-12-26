@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://puml7exdlhql"]
 
 [ext_resource type="Script" uid="uid://c5xhpe3exc5wj" path="res://scenes/intro.gd" id="1_ioskq"]
+[ext_resource type="AudioStream" uid="uid://cnfu8ksq58wxg" path="res://assets/music/intro_ca_the_yowes.ogg" id="2_yjqpq"]
 
 [node name="Control" type="Control" unique_id=811122152]
 layout_mode = 3
@@ -18,4 +19,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+color = Color(0.11764706, 0.18431373, 0.2627451, 1)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1370183609]
+stream = ExtResource("2_yjqpq")
+autoplay = true

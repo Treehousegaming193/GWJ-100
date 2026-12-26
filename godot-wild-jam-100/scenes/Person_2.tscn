@@ -1,13 +1,16 @@
 [gd_scene format=3 uid="uid://ojwc08ht86w5"]
 
 [ext_resource type="Texture2D" uid="uid://c1u3820rlx2jq" path="res://background_2.jpg" id="1_58a2u"]
-[ext_resource type="PackedScene" uid="uid://chh2fng6s0y6q" path="res://scenes/example_paper.tscn" id="2_utpbu"]
-[ext_resource type="Texture2D" uid="uid://bwy3r3y10wi7t" path="res://image_reader_2.png" id="3_3r4in"]
+[ext_resource type="Script" uid="uid://pa86hrkqhgap" path="res://scenes/person2scene.gd" id="1_utpbu"]
+[ext_resource type="Texture2D" uid="uid://djky7sv8m0kxv" path="res://reader_2.png" id="3_d7usj"]
+[ext_resource type="Texture2D" uid="uid://es8rgt45d77b" path="res://assets/art/IMG_2188lemur.png" id="4_3r4in"]
 [ext_resource type="Script" uid="uid://73rmu6hvoiet" path="res://scenes/character_photo_display.gd" id="4_d7usj"]
+[ext_resource type="Script" uid="uid://bu4cpcyo0n1be" path="res://scenes/example_paper.gd" id="4_epbfl"]
 [ext_resource type="Texture2D" uid="uid://dqe6j4u0nw1dc" path="res://Newspaper_Article.png" id="5_epbfl"]
 [ext_resource type="Script" uid="uid://cd2dx4p5ub7mx" path="res://scenes/custom_item.gd" id="6_mg8tv"]
 [ext_resource type="Script" uid="uid://djb4j6qtof4uy" path="res://scenes/hide_document_button.gd" id="7_0hrfs"]
 [ext_resource type="Texture2D" uid="uid://dqmycmjgska4n" path="res://close_button.png" id="8_8ahcj"]
+[ext_resource type="AudioStream" uid="uid://bwu88yb0g4f1h" path="res://assets/music/interview.ogg" id="10_3r4in"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pssa7"]
 size = Vector2(265, 471)
@@ -22,13 +25,74 @@ size = Vector2(324, 290)
 size = Vector2(48.499992, 50.499985)
 
 [node name="Example" type="Node2D" unique_id=896921579]
+script = ExtResource("1_utpbu")
 
 [node name="background" type="Sprite2D" parent="." unique_id=333206862]
 texture = ExtResource("1_58a2u")
 
-[node name="text_reader" parent="." unique_id=675332884 instance=ExtResource("2_utpbu")]
+[node name="text_reader" type="Sprite2D" parent="." unique_id=675332884]
 visible = false
 scale = Vector2(0.36249998, 0.36249998)
+texture = ExtResource("3_d7usj")
+script = ExtResource("4_epbfl")
+
+[node name="Label" type="RichTextLabel" parent="text_reader" unique_id=967872384]
+offset_left = -463.5398
+offset_top = -707.2566
+offset_right = 449.20355
+offset_bottom = 434.86743
+theme_override_colors/default_color = Color(0.93333334, 1, 0.08627451, 1)
+theme_override_font_sizes/normal_font_size = 48
+text = "Name: Val
+Age: Unknown
+Skills:
+	Proficient at hacking into the most sophisticated computer systems;
+	Senior software programmer;
+	Adept at speedrunning videogames.
+Experience:
+	Successfully hacked into the most heavily guarded systems owned by the biggest corporations (Including the Big Five);
+	Access to government networks and confidential passwords;
+	Solo-developed over 1000 software programs.
+Interests:
+	Coding and software development;
+	Hacking challenging targets;
+	Video game lore"
+
+[node name="Label2" type="RichTextLabel" parent="text_reader" unique_id=985279814]
+visible = false
+offset_left = -463.53983
+offset_top = -707.2566
+offset_right = 449.20352
+offset_bottom = 434.86743
+theme_override_colors/default_color = Color(0.93333334, 1, 0.08627451, 1)
+theme_override_font_sizes/normal_font_size = 48
+text = "Overview: Val is an enigmatic hacker with an impressive pedigree. 
+
+Intel: 
+- Our intelligence has gathered that Val is likely the mysterious culprit behind the hacking of the Big Five.
+- Val is a highly prolific software developer, supplying an overwhelming number of programs across the entire intergalactic network.
+
+Potential fit: 
+- The revolutionary movement would greatly benefit from having an elite hacker and programmer within our ranks, allowing us to break into the government's computer systems. It would be strategically crucial.
+- Their skills as a hacker and programmer appear spectacular.
+
+Concerns:
+- No apparent concerns. Their track record seems ideal.
+- Is it... too perfect?"
+
+[node name="ColorRect" type="ColorRect" parent="text_reader" unique_id=1930230907]
+visible = false
+offset_left = 9.0
+offset_top = -39.0
+offset_right = 57.0
+offset_bottom = -23.0
+color = Color(1, 1, 0, 0.36862746)
+
+[node name="ReportButton" type="Button" parent="text_reader" unique_id=1165760447]
+offset_left = 71.724144
+offset_top = 645.51733
+offset_right = 281.37933
+offset_bottom = 855.1725
 
 [node name="text_reader_clickable" type="Area2D" parent="." unique_id=894239492]
 position = Vector2(505, 156)
@@ -40,7 +104,7 @@ shape = SubResource("RectangleShape2D_pssa7")
 [node name="character_photo_display" type="Sprite2D" parent="." unique_id=1978836357]
 visible = false
 scale = Vector2(0.759375, 0.759375)
-texture = ExtResource("3_3r4in")
+texture = ExtResource("4_3r4in")
 script = ExtResource("4_d7usj")
 
 [node name="character_photo_clickable" type="Area2D" parent="." unique_id=561738503]
@@ -78,6 +142,18 @@ position = Vector2(854.75, -344.25003)
 scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_7w8s4")
 
+[node name="Button" type="Button" parent="." unique_id=357247138]
+offset_left = 329.0
+offset_top = -469.0
+offset_right = 629.0
+offset_bottom = -419.0
+text = "Proceed to interview"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1322436722]
+stream = ExtResource("10_3r4in")
+autoplay = true
+
+[connection signal="pressed" from="text_reader/ReportButton" to="." method="_on_report_button_pressed"]
 [connection signal="input_event" from="text_reader_clickable" to="text_reader" method="_on_text_reader_clickable_input_event"]
 [connection signal="input_event" from="text_reader_clickable" to="character_photo_display" method="_on_text_reader_clickable_input_event"]
 [connection signal="input_event" from="text_reader_clickable" to="custom_item" method="_on_text_reader_clickable_input_event"]
@@ -93,3 +169,4 @@ shape = SubResource("RectangleShape2D_7w8s4")
 [connection signal="hide_item" from="hide_document_button" to="text_reader" method="_on_hide_document_button_hide_item"]
 [connection signal="hide_item" from="hide_document_button" to="character_photo_display" method="_on_hide_document_button_hide_item"]
 [connection signal="hide_item" from="hide_document_button" to="custom_item" method="_on_hide_document_button_hide_item"]
+[connection signal="pressed" from="Button" to="." method="_on_interview_button_pressed"]

@@ -1,13 +1,17 @@
 [gd_scene format=3 uid="uid://bfeaosoi0km1m"]
 
+[ext_resource type="Script" uid="uid://ftaiwky26aqg" path="res://scenes/person1scene.gd" id="1_hgu0t"]
 [ext_resource type="Texture2D" uid="uid://c1u3820rlx2jq" path="res://background_2.jpg" id="1_m6kip"]
-[ext_resource type="PackedScene" uid="uid://chh2fng6s0y6q" path="res://scenes/example_paper.tscn" id="2_i44xb"]
-[ext_resource type="Texture2D" uid="uid://bwy3r3y10wi7t" path="res://image_reader_2.png" id="3_i44xb"]
+[ext_resource type="Texture2D" uid="uid://djky7sv8m0kxv" path="res://reader_2.png" id="3_k02up"]
 [ext_resource type="Script" uid="uid://73rmu6hvoiet" path="res://scenes/character_photo_display.gd" id="4_k02up"]
-[ext_resource type="Texture2D" uid="uid://dqe6j4u0nw1dc" path="res://Newspaper_Article.png" id="5_i44xb"]
+[ext_resource type="Script" uid="uid://bu4cpcyo0n1be" path="res://scenes/example_paper.gd" id="4_v336c"]
+[ext_resource type="Texture2D" uid="uid://bn5bavs15qxjb" path="res://assets/art/IMG_2185mouse.png" id="5_svgm2"]
 [ext_resource type="Script" uid="uid://cd2dx4p5ub7mx" path="res://scenes/custom_item.gd" id="5_v336c"]
+[ext_resource type="Texture2D" uid="uid://bd3al1yty6ygn" path="res://assets/art/mouse_doc.png" id="6_hgu0t"]
 [ext_resource type="Script" uid="uid://djb4j6qtof4uy" path="res://scenes/hide_document_button.gd" id="6_svgm2"]
 [ext_resource type="Texture2D" uid="uid://dqmycmjgska4n" path="res://close_button.png" id="7_glqxh"]
+[ext_resource type="AudioStream" uid="uid://bwu88yb0g4f1h" path="res://assets/music/interview.ogg" id="11_v336c"]
+[ext_resource type="Script" uid="uid://cbq88v6mpllb6" path="res://scripts/tutorial_box.gd" id="12_svgm2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pssa7"]
 size = Vector2(265, 471)
@@ -22,13 +26,74 @@ size = Vector2(324, 290)
 size = Vector2(48.499992, 50.499985)
 
 [node name="Example" type="Node2D" unique_id=896921579]
+script = ExtResource("1_hgu0t")
 
 [node name="background" type="Sprite2D" parent="." unique_id=333206862]
 texture = ExtResource("1_m6kip")
 
-[node name="text_reader" parent="." unique_id=675332884 instance=ExtResource("2_i44xb")]
+[node name="text_reader" type="Sprite2D" parent="." unique_id=675332884]
 visible = false
 scale = Vector2(0.36249998, 0.36249998)
+texture = ExtResource("3_k02up")
+script = ExtResource("4_v336c")
+
+[node name="Label" type="RichTextLabel" parent="text_reader" unique_id=967872384]
+offset_left = -463.5398
+offset_top = -707.2566
+offset_right = 449.20355
+offset_bottom = 434.86743
+theme_override_colors/default_color = Color(0.93333334, 1, 0.08627451, 1)
+theme_override_font_sizes/normal_font_size = 48
+text = "Name: Rowan
+Age: 24
+Skills:
+- Skilled in handling explosive devices aimed at enemy machines;
+- Adept at repairing vehicles and all kinds of broken devices;
+- Accustomed to using photography to document potential targets.
+Experience:
+- Freelance mechanic for nearly 10 years;
+- Independent writer of self-published pamphlets, titled \"Ignite the Revolution\";
+- Completed a few solo missions targeting governmental property.
+Interests:
+- DIY enthusiast passionate about repairing discarded items;
+- Photography (online portfolio available at: zeke_photo.mouse);
+- History of the revolutionary movement.	
+"
+
+[node name="Label2" type="RichTextLabel" parent="text_reader" unique_id=2106198886]
+visible = false
+offset_left = -463.5398
+offset_top = -707.2566
+offset_right = 449.20355
+offset_bottom = 434.86743
+theme_override_colors/default_color = Color(0.93333334, 1, 0.08627451, 1)
+theme_override_font_sizes/normal_font_size = 48
+text = "Report: Rowan is a gifted and experienced mechanic. Their grandfather was a legendary revolutionary leader.
+
+Intel: 
+- While Rowan is a brilliant technician, our intelligence has reported that they have never been involved in a team mission.
+- Rowan has been seen wandering at night in enemy territory. Impulsively (and maybe recklessly), they have taken it upon themselves to rig government property with explosives. They have targeted automated transportation and valuable cargo. While courageous, they could have been arrested on several occasions.
+
+Potential fit: 
+- Our movement has been looking for a proficient saboteur, able to damage strategic equipment and installations in enemy territory.
+- Rowan displays many of those skills.
+
+Concerns:
+- We are looking for a team player able to collaborate within a collective.
+- Concerns have been raised among the scouting team regarding this condition."
+
+[node name="ColorRect" type="ColorRect" parent="text_reader" unique_id=1930230907]
+offset_left = 9.0
+offset_top = -39.0
+offset_right = 57.0
+offset_bottom = -23.0
+color = Color(1, 1, 0, 0.36862746)
+
+[node name="ReportButton" type="Button" parent="text_reader" unique_id=1561933607]
+offset_left = 71.724144
+offset_top = 645.51733
+offset_right = 281.37933
+offset_bottom = 855.1725
 
 [node name="text_reader_clickable" type="Area2D" parent="." unique_id=894239492]
 position = Vector2(505, 156)
@@ -40,7 +105,7 @@ shape = SubResource("RectangleShape2D_pssa7")
 [node name="character_photo_display" type="Sprite2D" parent="." unique_id=1978836357]
 visible = false
 scale = Vector2(0.759375, 0.759375)
-texture = ExtResource("3_i44xb")
+texture = ExtResource("5_svgm2")
 script = ExtResource("4_k02up")
 
 [node name="character_photo_clickable" type="Area2D" parent="." unique_id=561738503]
@@ -53,8 +118,9 @@ shape = SubResource("RectangleShape2D_ucs8h")
 
 [node name="custom_item" type="Sprite2D" parent="." unique_id=1230718791]
 visible = false
-scale = Vector2(0.936849, 0.9368489)
-texture = ExtResource("5_i44xb")
+position = Vector2(-1.9073486e-05, -2.4999743)
+scale = Vector2(0.9984374, 1.0010418)
+texture = ExtResource("6_hgu0t")
 script = ExtResource("5_v336c")
 
 [node name="custom_item_clickable" type="Area2D" parent="." unique_id=895087557]
@@ -78,6 +144,63 @@ position = Vector2(854.75, -344.25003)
 scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_7w8s4")
 
+[node name="Button" type="Button" parent="." unique_id=582509672]
+offset_left = 326.0
+offset_top = -468.0
+offset_right = 626.0
+offset_bottom = -418.0
+text = "Proceed to interview"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1362352036]
+stream = ExtResource("11_v336c")
+autoplay = true
+
+[node name="TutorialBox" type="ColorRect" parent="." unique_id=1115881336]
+offset_left = -225.0
+offset_top = -207.0
+offset_right = 224.0
+offset_bottom = 265.0
+color = Color(0.11764706, 0.18431373, 0.2627451, 1)
+script = ExtResource("12_svgm2")
+
+[node name="MarginContainer" type="MarginContainer" parent="TutorialBox" unique_id=717627768]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Label" type="RichTextLabel" parent="TutorialBox/MarginContainer" unique_id=81617793]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.93333334, 1, 0.08627451, 1)
+text = "To-Do List
+
+1. Check every document on your desk, in order to review potential recruits before the interview:
+a. ID Photo on the reader (red screen, on the left);
+b. CV of the potential recruit (blue reader, on the right);
+c. Internal report with intel on the potential recruit (blue reader, press the red button);
+d. Folder document.
+
+2. Press the top-right button to end the night, and proceed to the interview."
+
+[node name="Button" type="Button" parent="TutorialBox" unique_id=326832247]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -61.0
+offset_bottom = 61.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.8745098, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "X"
+
+[connection signal="pressed" from="text_reader/ReportButton" to="." method="_on_report_button_pressed"]
 [connection signal="input_event" from="text_reader_clickable" to="text_reader" method="_on_text_reader_clickable_input_event"]
 [connection signal="input_event" from="text_reader_clickable" to="character_photo_display" method="_on_text_reader_clickable_input_event"]
 [connection signal="input_event" from="text_reader_clickable" to="custom_item" method="_on_text_reader_clickable_input_event"]
@@ -93,3 +216,5 @@ shape = SubResource("RectangleShape2D_7w8s4")
 [connection signal="hide_item" from="hide_document_button" to="text_reader" method="_on_hide_document_button_hide_item"]
 [connection signal="hide_item" from="hide_document_button" to="character_photo_display" method="_on_hide_document_button_hide_item"]
 [connection signal="hide_item" from="hide_document_button" to="custom_item" method="_on_hide_document_button_hide_item"]
+[connection signal="pressed" from="Button" to="." method="_on_interview_button_pressed"]
+[connection signal="pressed" from="TutorialBox/Button" to="TutorialBox" method="_on_button_pressed"]
