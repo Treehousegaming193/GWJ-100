@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://yb0cknopvsl1"]
+
+[ext_resource type="Script" uid="uid://dn2cr6elpqry0" path="res://scripts/bad_ending_script.gd" id="1_qfi2b"]
+[ext_resource type="Texture2D" uid="uid://7sdkn8xoxf0o" path="res://assets/art/IMG_2175.png" id="2_o28dy"]
+[ext_resource type="AudioStream" uid="uid://dwhdh2tsjt80j" path="res://assets/music/sad_ending.ogg" id="3_o28dy"]
+
+[node name="Control" type="Control" unique_id=811122152]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qfi2b")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=228765663]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11764706, 0.18431373, 0.2627451, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=937012179]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_o28dy")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=961530812]
+stream = ExtResource("3_o28dy")
+volume_db = -11.86
+autoplay = true

@@ -1,13 +1,16 @@
 [gd_scene format=3 uid="uid://cyoi1pvvr2div"]
 
 [ext_resource type="Texture2D" uid="uid://c1u3820rlx2jq" path="res://background_2.jpg" id="1_mc626"]
-[ext_resource type="PackedScene" uid="uid://chh2fng6s0y6q" path="res://scenes/example_paper.tscn" id="2_y1e6n"]
-[ext_resource type="Texture2D" uid="uid://bwy3r3y10wi7t" path="res://image_reader_2.png" id="3_6lqif"]
+[ext_resource type="Script" uid="uid://krtetblgc2ay" path="res://scenes/person_3.gd" id="1_y1e6n"]
+[ext_resource type="Texture2D" uid="uid://djky7sv8m0kxv" path="res://reader_2.png" id="3_y2mlu"]
+[ext_resource type="Script" uid="uid://bu4cpcyo0n1be" path="res://scenes/example_paper.gd" id="4_ojpgu"]
 [ext_resource type="Script" uid="uid://73rmu6hvoiet" path="res://scenes/character_photo_display.gd" id="4_y2mlu"]
-[ext_resource type="Texture2D" uid="uid://dqe6j4u0nw1dc" path="res://Newspaper_Article.png" id="5_ojpgu"]
+[ext_resource type="Texture2D" uid="uid://dsukc48nmfg25" path="res://assets/art/IMG_2184wasp.png" id="5_y2mlu"]
 [ext_resource type="Script" uid="uid://cd2dx4p5ub7mx" path="res://scenes/custom_item.gd" id="6_cq3sv"]
+[ext_resource type="Texture2D" uid="uid://dygxfutmskh08" path="res://assets/art/wasp_map.png" id="6_y1e6n"]
 [ext_resource type="Script" uid="uid://djb4j6qtof4uy" path="res://scenes/hide_document_button.gd" id="7_pt53a"]
 [ext_resource type="Texture2D" uid="uid://dqmycmjgska4n" path="res://close_button.png" id="8_51hji"]
+[ext_resource type="AudioStream" uid="uid://bwu88yb0g4f1h" path="res://assets/music/interview.ogg" id="11_y2mlu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pssa7"]
 size = Vector2(265, 471)
@@ -22,13 +25,74 @@ size = Vector2(324, 290)
 size = Vector2(48.499992, 50.499985)
 
 [node name="Example" type="Node2D" unique_id=896921579]
+script = ExtResource("1_y1e6n")
 
 [node name="background" type="Sprite2D" parent="." unique_id=333206862]
 texture = ExtResource("1_mc626")
 
-[node name="text_reader" parent="." unique_id=675332884 instance=ExtResource("2_y1e6n")]
+[node name="text_reader" type="Sprite2D" parent="." unique_id=675332884]
 visible = false
 scale = Vector2(0.36249998, 0.36249998)
+texture = ExtResource("3_y2mlu")
+script = ExtResource("4_ojpgu")
+
+[node name="ColorRect" type="ColorRect" parent="text_reader" unique_id=1930230907]
+visible = false
+offset_left = 9.0
+offset_top = -39.0
+offset_right = 57.0
+offset_bottom = -23.0
+color = Color(1, 1, 0, 0.36862746)
+
+[node name="Label" type="RichTextLabel" parent="text_reader" unique_id=967872384]
+offset_left = -463.5398
+offset_top = -707.2566
+offset_right = 449.20355
+offset_bottom = 434.86743
+theme_override_colors/default_color = Color(0.93333334, 1, 0.08627451, 1)
+theme_override_font_sizes/normal_font_size = 48
+text = "Name: Alicia
+Age: 33 
+Skills:
+- Elite pilot of all-terrain and aerial vehicles;
+- Proficient at producing and handling corrosive chemical compounds;
+- Skilled in strategic cartography.
+Experience:
+- Years of privileged access to restricted government areas as a mercenary;
+- Achieved 1st place in more than 50 underground races;
+- Developed custom-made, ready-to-use corrosive compounds.
+Interests:
+- Motorbike enthusiast, especially passionate about vintage models;
+- Botany and growing plants;
+- Running chemistry experiments."
+
+[node name="Label2" type="RichTextLabel" parent="text_reader" unique_id=31675077]
+visible = false
+offset_left = -463.5398
+offset_top = -707.2566
+offset_right = 449.20355
+offset_bottom = 434.86743
+theme_override_colors/default_color = Color(0.93333334, 1, 0.08627451, 1)
+theme_override_font_sizes/normal_font_size = 48
+text = "Overview: Alicia is an elite pilot of vehicles, both on the ground and in the air. 
+
+Intel: 
+- Alicia is widely known in the underground racing circuit as a legendary racer. She has dominated illegal races over the past decade. She is known as \"Crimson Wing\" among insiders, and illegal gamblers know not to bet against her.
+- Our intelligence has uncovered Alicia's past as a mercenary. Our discoveries reveal that she provided her services to the government for many years. As a result, she has had unique access to restricted areas unknown to us. Her rare knowledge could prove crucial for our missions.
+
+Potential fit: 
+- Our missions desperately need an experienced pilot able to drive our members in the field and manage their extraction from restricted government sites.
+- Alicia demonstrates unparalleled qualifications to that end.
+
+Concerns:
+- The movement cannot be compromised by members liable to betray us.
+- Alicia's mysterious background could raise crucial concerns."
+
+[node name="ReportButton" type="Button" parent="text_reader" unique_id=75710031]
+offset_left = 71.724144
+offset_top = 645.51733
+offset_right = 281.37933
+offset_bottom = 855.1725
 
 [node name="text_reader_clickable" type="Area2D" parent="." unique_id=894239492]
 position = Vector2(505, 156)
@@ -40,7 +104,7 @@ shape = SubResource("RectangleShape2D_pssa7")
 [node name="character_photo_display" type="Sprite2D" parent="." unique_id=1978836357]
 visible = false
 scale = Vector2(0.759375, 0.759375)
-texture = ExtResource("3_6lqif")
+texture = ExtResource("5_y2mlu")
 script = ExtResource("4_y2mlu")
 
 [node name="character_photo_clickable" type="Area2D" parent="." unique_id=561738503]
@@ -53,8 +117,9 @@ shape = SubResource("RectangleShape2D_ucs8h")
 
 [node name="custom_item" type="Sprite2D" parent="." unique_id=1230718791]
 visible = false
-scale = Vector2(0.936849, 0.9368489)
-texture = ExtResource("5_ojpgu")
+position = Vector2(1.5000534, -4.499978)
+scale = Vector2(0.99765617, 1.0010415)
+texture = ExtResource("6_y1e6n")
 script = ExtResource("6_cq3sv")
 
 [node name="custom_item_clickable" type="Area2D" parent="." unique_id=895087557]
@@ -78,6 +143,18 @@ position = Vector2(854.75, -344.25003)
 scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_7w8s4")
 
+[node name="Button" type="Button" parent="." unique_id=2137575571]
+offset_left = 329.0
+offset_top = -471.0
+offset_right = 629.0
+offset_bottom = -421.0
+text = "Proceed to interview"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1631228536]
+stream = ExtResource("11_y2mlu")
+autoplay = true
+
+[connection signal="pressed" from="text_reader/ReportButton" to="." method="_on_report_button_pressed"]
 [connection signal="input_event" from="text_reader_clickable" to="text_reader" method="_on_text_reader_clickable_input_event"]
 [connection signal="input_event" from="text_reader_clickable" to="character_photo_display" method="_on_text_reader_clickable_input_event"]
 [connection signal="input_event" from="text_reader_clickable" to="custom_item" method="_on_text_reader_clickable_input_event"]
@@ -93,3 +170,4 @@ shape = SubResource("RectangleShape2D_7w8s4")
 [connection signal="hide_item" from="hide_document_button" to="text_reader" method="_on_hide_document_button_hide_item"]
 [connection signal="hide_item" from="hide_document_button" to="character_photo_display" method="_on_hide_document_button_hide_item"]
 [connection signal="hide_item" from="hide_document_button" to="custom_item" method="_on_hide_document_button_hide_item"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -14,8 +14,105 @@ To yourself: That could be useful.
 => END
 
 ~ intro
-The government is corrupt.
-You lead the revolution.
-Your goal is to recruit useful agents and stop the government.
-do get_tree().change_scene_to_file("res://scenes/level_select.tscn")
+As the Intergalactic Trade Order is currently expanding the government of machines throughout the planetary systems within its grasp, all organic life faces imminent extinction.
+Yet on the modest green planet of Animastra, a hidden group of rebels still fights for freedom. Against all odds.
+do get_tree().change_scene_to_file("res://scenes/Person_1.tscn")
+=> END
+
+~ person1
+RECRUITER: Hello, Rowan. What would be your contribution to the rebellion?
+ROWAN: I’m an experienced mechanic. I would be able to operate as a competent saboteur to neutralize strategic assets owned by the government.
+RECRUITER: This is a crucial role for a revolutionary group such as ours.
+RECRUITER: How do you plan to achieve such a dangerous operation?
+ROWAN: I plan to slip discreetly inside the targeted area, equipped with the appropriate tools or explosives. I should have no issue detecting the targets to neutralize. Once identified, I could rig the installations with explosives or wreck them with my tools.
+RECRUITER: Allow me to raise a few concerns. Your approach seems quite… risky. What if you get caught?
+ROWAN: Well, I’ve never been caught! Yet…
+ROWAN: I’m quite small in size, which allows me to hide in the shadows and remain stealthy. I’ll be fine!
+RECRUITER: Your experience portrays you as quite solitary, while we’re looking for members working together as a team.
+ROWAN: It’s true, I’ve mostly worked on my own up until now.
+ROWAN: But I can learn to work within a team. It can’t be too hard!
+RECRUITER: Our scouting team has been impressed with your technical ability, but a reckless attitude and a lack of cooperative spirit could prove problematic for us.
+ROWAN: If you thoroughly studied my file, you should also know how much this cause means to me. My grandfather was a pioneer of the revolutionary movement. I will never forget his words to me, and they're also the reason why I keep fighting.
+ROWAN: If I appear impulsive or reckless, it’s also a result of how much I care.
+ROWAN: Although I have largely been acting on my own up to this point, I know deep down that I can only make a real difference by joining forces with others. 
+- Recruit
+	After joining the ranks of the rebellion, Rowan proved to be an ideal saboteur willing to collaborate selflessly within a team. Sacrificing for a cause dear to them, Rowan is now a feared threat to the enemy’s infrastructure.
+	do ChoicesGlobal.correct_choices += 1
+- Decline
+	Having declined Rowan’s offer to join the rebellion, the movement now struggles to find the crucially needed saboteur to threaten the enemy’s infrastructure. Missing Rowan's courage, and their burning passion for the revolution, might prove fatal for the rebellion.
+do get_tree().change_scene_to_file("res://scenes/Person_2.tscn")
+=> END
+
+~ person2
+RECRUITER: Hello, Val. Why would you be a perfect fit for our group?
+VAL: Because I would be the ideal hacker your movement could dream of.
+VAL: Being able to break into the most sophisticated computer systems imaginable, I will be able to hack the government’s network and bring down the machines.
+RECRUITER: That is quite the claim. Some would argue it is impossible to hack the government’s supercomputers. How would you beat the odds?
+VAL: I’ll be able to break into the government’s computer network because I already have the keys to it!
+VAL: It is indeed impossible to hack it directly… unless one happens to have the crucial passwords at their disposal. Such is my case!
+RECRUITER: That is quite convenient, to say the least. Your track record is quite impressive. Rumor has it that you happen to be the mysterious hacker behind the spectacular hacking of the Big Five. Is that accurate?
+VAL: If it were true, it wouldn’t be smart of me to admit it, would it?
+VAL: Even though I certainly have the skills to achieve such a feat!
+RECRUITER: It does seem to connect with someone claiming to have developed a thousand software programs. How does one possibly manage to reach such a milestone?
+VAL: Well… a lot of organization, efficiency, and unique skill!
+VAL: I’m sure your movement could use custom-made software programs to fight the government.
+RECRUITER: Don’t you ever sleep?
+VAL: Eh!
+VAL: Sleep? I can’t relate!
+RECRUITER: Our scouting team is overwhelmingly impressed by your talents.
+RECRUITER: It’s hard to argue against the value your skills could provide to our collective.
+RECRUITER: However, how could you possibly have access to government passwords?
+VAL: As you’ve just stated, I am quite the hacker. With my track record, nothing is impossible.
+ 
+- Recruit
+	After being recruited, Val initially displays their advertised skills behind the keyboard, until the movement begins to notice dysfunction within the internal computer network, including leaks of confidential data. The revelation comes as a shock to all\: Val was a disguised machine sent by the government to infiltrate and undermine the rebellion. This is a brutal blow and setback to the movement.
+- Decline
+	After declining Val’s offer, you initially second-guess your decision to pass on such promising hacking ability. Later on, Val would be identified as the culprit behind the hacking of the Big Five\: a disguised machine operating under government orders to undermine all opposition. A bullet has been dodged!
+	do ChoicesGlobal.correct_choices += 1
+do get_tree().change_scene_to_file("res://scenes/Person_3.tscn")
+=> END
+
+~ person3
+RECRUITER: Hello, Alicia. What brings you to us?
+ALICIA: I’d love to offer my services as an elite pilot able to drive all kinds of vehicles on the ground, as well as versatile aircraft from above.
+ALICIA: The rebels among your ranks would need to be expertly transported across enemy ground, but also to be extracted efficiently at the end of field missions. This is my expertise.
+RECRUITER: This is quite an ambitious proposition. How could you ensure such a plan would work?
+ALICIA: I previously had privileged access to restricted government areas for many years, while providing my services.
+ALICIA: I have been able to map these locations, and I know exactly how to avoid their surveillance.
+RECRUITER: You did provide these services as a mercenary, right?
+ALICIA: Indeed, I’ve provided my premium services to those who could offer me fair compensation.
+RECRUITER: Our intelligence has reported your legendary reputation in the world of illegal races. Are you the infamous Crimson Wing?
+ALICIA: This is what they call me in the underground gambling rings. I have participated in underground races for quite a long time.
+ALICIA: You could call it… a hobby of mine. No better opportunity to test the limits of my newly customized vehicles. And of course, I love to win.
+RECRUITER: I can only acknowledge with admiration your impressive set of skills and incredibly rare knowledge of the enemy.
+RECRUITER: However, your prior working relationship with the government cannot be ignored.
+RECRUITER: How can we trust a mercenary who has been involved with the enemy?
+ALICIA: Well, you can’t. And you probably shouldn’t trust me.
+ALICIA: But, as you said, I’m a mercenary at my core and I always aim to work for the best employer.
+ALICIA: It was only a matter of time before the government automated some of my tasks using their latest generation of machines. As previously mentioned, I would only accept fair compensation. And the government isn’t ready to offer me such a deal anymore.
+ALICIA: On the other side of the coin, I can directly take from their resources while working for those threatening to dismantle them: the rebellion.
+ALICIA: In the end, it’s not personal. It’s strictly business.
+ 
+- Recruit
+	 While recruiting Alicia appears to be quite a gamble at first glance, her positive impact on the movement is immediate\: the planning and strategic mapping of field missions gains dramatic momentum under her guidance. Alicia’s legendary reputation as a pilot is quickly proven, as she drives and extracts team members in the field with efficiency. A winning bet!
+	do ChoicesGlobal.correct_choices += 1
+- Decline
+	Trusting a mercenary who’s been complicit with the enemy couldn’t be a good idea, could it? After declining her offer, the movement begins to stagnate. Unable to identify and map restricted government areas, the rebellion struggles to locate enemy targets. Additionally, lacking a competent pilot to drive the rebels in the field effectively renders most attempts futile. Maybe it was worth the gamble…
+do get_tree().change_scene_to_file("res://scenes/Final.tscn")
+=> END
+
+~ good_ending
+The Rebellion on Animastra Gains Momentum
+The ranks of the rebellion are growing, not only in quantity but also in quality.
+With the addition of a passionate saboteur and a legendary pilot, the movement has been able to dismantle strategic government infrastructure, such as data centers and transport stations.
+The revolution is ignited. The rebellion marches on.
+do get_tree().change_scene_to_file("res://scenes/Credits.tscn")
+=> END
+
+~ bad_ending
+The Rebellion Faces a Profound Setback
+The revolutionary movement on Animastra has not been able to maintain pressure on the government’s repressive policies due to a lack of consistent recruiting.
+Without a strong core of fighters, both competent and committed to the cause, the already challenged movement faces a major crisis at a critical juncture in the intergalactic political climate.
+Dark days hover over the isolated rebels of Animastra.
+do get_tree().change_scene_to_file("res://scenes/Credits.tscn")
 => END
